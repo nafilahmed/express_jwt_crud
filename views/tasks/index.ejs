@@ -1,0 +1,50 @@
+<%- include('../layouts/header') %>
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Tasks</p>
+        <h1>Task grid</h1>
+    </div>
+    <a class="primary-link" href="/tasks/create">Create task</a>
+</section>
+
+<section class="summary-grid" aria-label="Task summary">
+    <div class="summary-card">
+        <span>Total</span>
+        <strong id="totalTasks">0</strong>
+    </div>
+    <div class="summary-card">
+        <span>Open</span>
+        <strong id="openTasks">0</strong>
+    </div>
+    <div class="summary-card">
+        <span>Completed</span>
+        <strong id="doneTasks">0</strong>
+    </div>
+</section>
+
+<section class="panel">
+    <div class="datatable-filterbar">
+        <select id="statusFilter" aria-label="Filter by status">
+            <option value="all">All tasks</option>
+            <option value="open">Open</option>
+            <option value="done">Completed</option>
+        </select>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table" id="taskTable">
+            <thead>
+                <tr>
+                    <th scope="col">Task</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</section>
+
+<%- include('../layouts/footer') %>

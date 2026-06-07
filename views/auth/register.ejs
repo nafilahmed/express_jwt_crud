@@ -1,0 +1,39 @@
+<%- include('../layouts/header') %>
+
+<section class="auth-page">
+    <div class="intro-panel">
+        <p class="eyebrow">TaskGrid</p>
+        <h1>Create your account</h1>
+        <p>Register once, then keep your tasks organized behind JWT authentication.</p>
+    </div>
+
+    <form class="form-card" id="registerForm">
+        <h2>Register</h2>
+
+        <% if (error) { %>
+            <p class="alert"><%= error %></p>
+        <% } %>
+
+        <p class="message hidden" id="authMessage" role="status"></p>
+
+        <label>
+            Name
+            <input type="text" name="name" value="<%= values.name || '' %>" autocomplete="name" required>
+        </label>
+
+        <label>
+            Email
+            <input type="email" name="email" value="<%= values.email || '' %>" autocomplete="email" required>
+        </label>
+
+        <label>
+            Password
+            <input type="password" name="password" autocomplete="new-password" minlength="6" required>
+        </label>
+
+        <button class="primary-btn" type="submit">Register</button>
+        <p class="form-note">Already registered? <a href="/login">Login</a>.</p>
+    </form>
+</section>
+
+<%- include('../layouts/footer') %>

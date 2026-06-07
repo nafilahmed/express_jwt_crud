@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %> | TaskGrid</title>
+    <link rel="stylesheet" href="/vendor/datatables/css/dataTables.dataTables.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="brand" href="/dashboard">TaskGrid</a>
+
+        <% if (user) { %>
+            <nav class="site-nav" aria-label="Main navigation">
+                <a class="<%= currentPath === '/dashboard' ? 'active' : '' %>" href="/dashboard">Dashboard</a>
+                <a class="<%= currentPath === '/tasks' ? 'active' : '' %>" href="/tasks">Tasks</a>
+                <a class="<%= currentPath === '/tasks/create' ? 'active' : '' %>" href="/tasks/create">Create</a>
+            </nav>
+
+            <form action="/logout" method="POST" id="logoutForm">
+                <button class="ghost-btn" type="submit">Logout</button>
+            </form>
+        <% } else { %>
+            <nav class="site-nav" aria-label="Authentication navigation">
+                <a class="<%= currentPath === '/login' ? 'active' : '' %>" href="/login">Login</a>
+                <a class="<%= currentPath === '/register' ? 'active' : '' %>" href="/register">Register</a>
+            </nav>
+        <% } %>
+    </header>
+
+    <main class="page-shell">

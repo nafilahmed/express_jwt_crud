@@ -1,0 +1,35 @@
+<%- include('../layouts/header') %>
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Tasks</p>
+        <h1>Edit task</h1>
+    </div>
+    <a class="secondary-link" href="/tasks">Back to tasks</a>
+</section>
+
+<form class="form-card wide" id="editTaskForm" data-task-id="<%= taskId %>">
+    <p class="message hidden" id="taskFormMessage" role="status"></p>
+
+    <label>
+        Title
+        <input type="text" name="title" required>
+    </label>
+
+    <label>
+        Description
+        <textarea name="description" rows="5"></textarea>
+    </label>
+
+    <label class="checkbox-label">
+        <input type="checkbox" name="completed">
+        Completed
+    </label>
+
+    <div class="form-actions">
+        <button class="primary-btn" type="submit">Update task</button>
+        <a class="secondary-link" href="/tasks">Cancel</a>
+    </div>
+</form>
+
+<%- include('../layouts/footer') %>

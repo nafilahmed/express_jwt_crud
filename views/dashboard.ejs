@@ -1,0 +1,44 @@
+<%- include('layouts/header') %>
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Dashboard</p>
+        <h1>Task overview</h1>
+    </div>
+    <a class="primary-link" href="/tasks/create">Create task</a>
+</section>
+
+<% if (error) { %>
+    <p class="alert"><%= error %></p>
+<% } %>
+
+<section class="summary-grid" aria-label="Task summary">
+    <div class="summary-card">
+        <span>Total tasks</span>
+        <strong id="totalTasks">0</strong>
+    </div>
+    <div class="summary-card">
+        <span>Open tasks</span>
+        <strong id="openTasks">0</strong>
+    </div>
+    <div class="summary-card">
+        <span>Completed tasks</span>
+        <strong id="doneTasks">0</strong>
+    </div>
+</section>
+
+<section class="panel" id="dashboardPanel">
+    <div class="panel-header">
+        <h2>Recent tasks</h2>
+        <a href="/tasks">View all</a>
+    </div>
+
+    <div class="compact-list" id="recentTasks"></div>
+
+    <div class="empty-state hidden" id="dashboardEmpty">
+        <h2>No tasks yet</h2>
+        <p>Create your first task to see it here.</p>
+    </div>
+</section>
+
+<%- include('layouts/footer') %>

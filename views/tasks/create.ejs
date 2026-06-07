@@ -1,0 +1,30 @@
+<%- include('../layouts/header') %>
+
+<section class="page-heading">
+    <div>
+        <p class="eyebrow">Tasks</p>
+        <h1>Create task</h1>
+    </div>
+    <a class="secondary-link" href="/tasks">Back to tasks</a>
+</section>
+
+<form class="form-card wide" id="createTaskForm">
+    <p class="message hidden" id="taskFormMessage" role="status"></p>
+
+    <label>
+        Title
+        <input type="text" name="title" value="<%= values.title || '' %>" placeholder="Prepare report" required>
+    </label>
+
+    <label>
+        Description
+        <textarea name="description" rows="5" placeholder="Add task details"><%= values.description || '' %></textarea>
+    </label>
+
+    <div class="form-actions">
+        <button class="primary-btn" type="submit">Create task</button>
+        <a class="secondary-link" href="/tasks">Cancel</a>
+    </div>
+</form>
+
+<%- include('../layouts/footer') %>
