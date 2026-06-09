@@ -2,6 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
+const session = require('express-session');
 const path = require('path');
 
 const app = express();
@@ -13,6 +14,16 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(session({
+    secret: process.env.SESSION_SECRET || process.env.JWT_SECRET || 'taskgrid-session-secret',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
+    }
+}));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use('/vendor/jquery', express.static(path.join(__dirname, 'node_modules/jquery/dist')));
 app.use('/vendor/axios', express.static(path.join(__dirname, 'node_modules/axios/dist')));
@@ -21,15 +32,9 @@ app.use('/vendor/datatables', express.static(path.join(__dirname, 'node_modules/
 
 app.use('/', require('./routes/viewRoutes'));
 
-app.use(
-    '/api/auth',
-    require('./routes/authRoutes')
-);
+app.use('/api/auth', require('./routes/authRoutes'));
 
-app.use(
-    '/api/tasks',
-    require('./routes/taskRoutes')
-);
+app.use('/api/tasks', require('./routes/taskRoutes'));
 
 // 404 Handler
 app.use((req, res) => {

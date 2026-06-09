@@ -70,8 +70,15 @@ exports.login = async (req, res) => {
             }
         );
 
+        req.session.user = {
+            id: user.id,
+            name: user.name,
+            email: user.email
+        };
+
         res.json({
-            token
+            token,
+            user: req.session.user
         });
 
     } catch (error) {

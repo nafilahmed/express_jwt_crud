@@ -1,12 +1,3 @@
-const TOKEN_KEY = 'taskgrid_token';
-const token = localStorage.getItem(TOKEN_KEY);
-const protectedPaths = ['/dashboard', '/tasks'];
-const isProtectedPage = protectedPaths.some((path) => window.location.pathname.startsWith(path));
-
-if (window.axios && token) {
-    axios.defaults.headers.common.Authorization = `Bearer ${token}`;
-}
-
 const escapeHtml = (value = '') => String(value)
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
@@ -23,15 +14,8 @@ const showMessage = (element, text, type = 'error') => {
     element.className = `message ${type}`;
 };
 
-const requireToken = () => {
-    if (isProtectedPage && !token) {
-        window.location.href = '/login';
-    }
-};
-
 const handleApiError = (error, fallback = 'Request failed') => {
     if (error.response?.status === 401) {
-        localStorage.removeItem(TOKEN_KEY);
         window.location.href = '/login';
         return 'Please login again.';
     }
@@ -71,19 +55,13 @@ const initAuthForms = () => {
     const registerForm = document.querySelector('#registerForm');
     const authMessage = document.querySelector('#authMessage');
 
-    if ((loginForm || registerForm) && token) {
-        window.location.href = '/dashboard';
-        return;
-    }
-
     loginForm?.addEventListener('submit', async (event) => {
         event.preventDefault();
 
         try {
             const payload = Object.fromEntries(new FormData(loginForm));
-            const response = await axios.post('/api/auth/login', payload);
 
-            localStorage.setItem(TOKEN_KEY, response.data.token);
+            await axios.post('/api/auth/login', payload);
             window.location.href = '/dashboard';
         } catch (error) {
             showMessage(authMessage, handleApiError(error, 'Invalid credentials'));
@@ -114,8 +92,7 @@ const initLogout = () => {
 
     logoutForm?.addEventListener('submit', (event) => {
         event.preventDefault();
-        localStorage.removeItem(TOKEN_KEY);
-        window.location.href = '/login';
+        logoutForm.submit();
     });
 };
 
@@ -346,7 +323,6 @@ const initEditTask = async () => {
     });
 };
 
-requireToken();
 initAuthForms();
 initLogout();
 initDashboard();
